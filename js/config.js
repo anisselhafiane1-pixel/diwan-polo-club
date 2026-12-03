@@ -50,6 +50,15 @@ window.STORE = {
     ],
   },
 
+  // Pubs Meta : la page s'ouvre sur la couleur montrée par la pub (identifiant de la pub = utm_content)
+  pubs: {
+    "120251636074250342": "noir",     // Crea 4 : polo noir porté
+    "120251636081690342": "marine",   // video bleu 30 11 27
+    "120251636081700342": "bordeaux", // Crea 5 video
+  },
+  // Preuve affichée sur la première photo (un vrai avis de la liste « avis » plus bas)
+  preuveHaut: { texte: "Chapeau bas pour la qualité du tissu", nom: "Marouan" },
+
   // Les 3 coloris. Déposer les photos dans assets/ avec ces noms exacts.
   coloris: [
     {

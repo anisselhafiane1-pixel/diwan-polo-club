@@ -699,3 +699,9 @@ body { background: var(--creme); }
 /* Commande : taille et adresse facultatives (confirmées à l'appel) */
 .note-taille { font-size: 13px; color: var(--gris); margin: -8px 0 16px; }
 .champ label .facultatif { text-transform: none; letter-spacing: 0; opacity: .8; }
+
+/* Preuve client sur la première photo (fond plein, sans flou : rapide sur téléphone) */
+.preuve-haut { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: rgba(250, 246, 238, .94); color: var(--texte); text-decoration: none; padding: 9px 16px 10px; line-height: 1.3; text-align: center; }
+.preuve-haut[hidden] { display: none; }
+.preuve-haut span { display: block; font-size: 14px; font-style: italic; }
+.preuve-haut small { display: block; font-size: 11.5px; color: var(--gris); margin-top: 2px; }

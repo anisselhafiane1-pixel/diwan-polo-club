@@ -394,7 +394,11 @@
   if (page === "produit") {
     const P = S.produit;
     const q = new URLSearchParams(location.search);
-    let coloris = S.coloris.find((c) => c.id === q.get("coloris")) || S.coloris[1];
+    // Qui vient d'une pub retrouve ce qu'il a cliqué : la couleur de la pub, et la photo portée en premier
+    const utmVu = store.get("diwan_utm", {});
+    const viaPub = !!(q.get("utm_content") || q.get("fbclid") || utmVu.utm_content || utmVu.fbclid);
+    const coulPub = (S.pubs || {})[q.get("utm_content") || utmVu.utm_content];
+    let coloris = S.coloris.find((c) => c.id === q.get("coloris")) || S.coloris.find((c) => c.id === coulPub) || S.coloris[1];
     let offre = S.offres[0]; // 1 polo présélectionné : le client voit d'abord le prix d'un polo
     let lignes = []; // [{coloris, taille}]
 
@@ -419,14 +423,22 @@
     $$("[data-serie]").forEach((el) => (el.textContent = S.serieParColoris));
     $("#details-liste").innerHTML = P.details.map((d) => `<li>${d}</li>`).join("");
 
+    // Preuve sur la première photo : un vrai avis, qui mène à tous les avis
+    if (S.preuveHaut && S.avis.length) {
+      const pr = $("#preuve-haut");
+      pr.innerHTML = `<span>« ${S.preuveHaut.texte} »</span><small>${S.preuveHaut.nom}, client · Voir les ${S.avis.length} avis avec photos ›</small>`;
+      pr.hidden = false;
+    }
+
     // Galerie
     const principal = $(".visuel-principal");
     const vignettes = $(".vignettes");
     function rendreGalerie() {
-      $$(".visuel-principal > :not(.badge-serie)").forEach((n) => n.remove());
+      $$(".visuel-principal > :not(.badge-serie):not(.preuve-haut)").forEach((n) => n.remove());
       vignettes.innerHTML = "";
       const sources = [];
-      coloris.photos.forEach((src) => sources.push({ src, c: coloris }));
+      const ordre = viaPub && coloris.photos.length > 1 ? [coloris.photos[1], coloris.photos[0], ...coloris.photos.slice(2)] : coloris.photos;
+      ordre.forEach((src) => sources.push({ src, c: coloris }));
       sources.forEach((s, i) => {
         const b = document.createElement("button");
         b.type = "button";
@@ -435,7 +447,7 @@
         b.onclick = () => {
           $$("button", vignettes).forEach((x) => x.classList.remove("actif"));
           b.classList.add("actif");
-          $$(".visuel-principal > :not(.badge-serie)").forEach((n) => n.remove());
+          $$(".visuel-principal > :not(.badge-serie):not(.preuve-haut)").forEach((n) => n.remove());
           principal.appendChild(visuel(s.src, s.c));
         };
         if (i === 0) { b.classList.add("actif"); principal.appendChild(visuel(s.src, s.c)); }
