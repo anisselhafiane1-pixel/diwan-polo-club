@@ -695,3 +695,7 @@ body { background: var(--creme); }
 
 /* Remise du Club reconnue au numéro de téléphone */
 .remise-club { margin-top: 8px; padding: 10px 12px; background: rgba(184, 151, 90, .14); border-left: 2px solid var(--or); font-size: 13px; color: var(--texte, #0d0c0a); }
+
+/* Commande : taille et adresse facultatives (confirmées à l'appel) */
+.note-taille { font-size: 13px; color: var(--gris); margin: -8px 0 16px; }
+.champ label .facultatif { text-transform: none; letter-spacing: 0; opacity: .8; }

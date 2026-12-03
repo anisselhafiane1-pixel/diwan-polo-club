@@ -616,7 +616,7 @@
         adresse: form.adresse.value.trim(),
         offre: offre.label,
         quantite: offre.qte,
-        articles: lignes.map((l) => `${S.coloris.find((c) => c.id === l.coloris).court} / ${l.taille || "?"}`).join(" + "),
+        articles: lignes.map((l) => `${S.coloris.find((c) => c.id === l.coloris).court} / ${l.taille || "taille à confirmer à l'appel"}`).join(" + "),
         liste: lignes.map((l) => ({ coloris: l.coloris, taille: l.taille })),
         total: total(),
         club: form.club.checked ? "oui" : "non",
@@ -656,14 +656,15 @@
       erreur("telephone", telOk(form.telephone.value));
       if (!telOk(form.telephone.value)) $(".msg", form.telephone.closest(".champ")).textContent = messageTel(form.telephone.value);
       erreur("ville", aDesLettres(form.ville.value, 2));
-      erreur("adresse", aDesLettres(form.adresse.value, 5));
-      const taillesOk = lignes.every((l) => l.taille);
+      // Adresse et taille facultatives : l'équipe les confirme à l'appel (un client refusé deux fois dessus le 03/12/2026)
+      form.adresse.closest(".champ").classList.remove("erreur");
+      const taillesOk = true;
       const manquants = lignes.map((l, i) => (l.taille ? null : i + 1)).filter(Boolean);
       $("#err-taille").textContent = lignes.length > 1
         ? `Choisissez la taille du polo ${manquants.join(" et du polo ")}.`
         : "Choisissez votre taille.";
       $("#err-taille").hidden = taillesOk;
-      $$(".ligne-article").forEach((el, i) => el.classList.toggle("manque", !lignes[i].taille));
+      $$(".ligne-article").forEach((el) => el.classList.toggle("manque", false));
       if (!taillesOk) ok = false;
       if (!ok) {
         ["nom", "telephone", "ville", "adresse"].forEach((n) => { if (form[n].closest(".champ").classList.contains("erreur")) signal("form_err_" + n); });
@@ -740,17 +741,17 @@
     if (d) {
       $("#prenom").textContent = d.nom.split(" ")[0];
       $("#recap").innerHTML = [
-        ["Commande", d.id], ["Articles", d.articles], ["Livraison", `${d.ville} · ${d.adresse}`], ["Téléphone", d.telephone], ["À payer à la livraison", mad(d.total)],
+        ["Commande", d.id], ["Articles", d.articles], ["Livraison", d.adresse ? `${d.ville} · ${d.adresse}` : `${d.ville} · adresse à confirmer à l'appel`], ["Téléphone", d.telephone], ["À payer à la livraison", mad(d.total)],
         ...(d.suivi ? [["Code de suivi", `<a href="suivi.html?code=${encodeURIComponent(d.suivi)}" style="text-decoration:underline">${d.suivi}</a>`]] : []),
       ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("");
       if (d.club === "oui") $("#club-merci").hidden = false;
       // Message détaillé : chaque polo, total, adresse (sans lien)
-      const polos = (d.liste || []).map((l) => `• ${S.produit.nom}, ${S.coloris.find((c) => c.id === l.coloris)?.court || l.coloris}, taille ${l.taille}`);
+      const polos = (d.liste || []).map((l) => `• ${S.produit.nom}, ${S.coloris.find((c) => c.id === l.coloris)?.court || l.coloris}, ${l.taille ? "taille " + l.taille : "taille à confirmer"}`);
       const msg = [
         `Bonjour DIWAN, je confirme ma commande n° ${d.id} :`, "",
         ...(polos.length ? polos : [`• ${d.articles}`]), "",
         `Total : ${mad(d.total)}, payé à la livraison`,
-        `Nom : ${d.nom}`, `Téléphone : ${d.telephone}`, `Adresse : ${d.adresse}, ${d.ville}`,
+        `Nom : ${d.nom}`, `Téléphone : ${d.telephone}`, `Adresse : ${[d.adresse, d.ville].filter(Boolean).join(", ")}`,
         ...(d.suivi ? [`Code de suivi : ${d.suivi}`] : []),
         ...(d.club === "oui" ? ["Membre du Club DIWAN"] : []),
       ].join("\n");
