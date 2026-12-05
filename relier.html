@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Relier WhatsApp · DIWAN</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111; color: #f4efe6; font-family: -apple-system, system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 440px; }
+  h1 { font-size: 20px; letter-spacing: .08em; }
+  img { width: 300px; max-width: 86vw; background: #fff; padding: 12px; border-radius: 12px; }
+  p { line-height: 1.5; }
+  .ok { color: #5fd38d; font-size: 22px; }
+  .pale { opacity: .6; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WHATSAPP DIWAN · SIHAM</h1>
+  <div id="zone"><p>Chargement…</p></div>
+</main>
+<script>
+  // Page de branchement de Siham : montre le code QR à scanner avec le téléphone du +212 708-876151.
+  // La clé secrète vient de l'adresse (?k=…) ; sans elle, rien ne s'affiche.
+  const cle = new URLSearchParams(location.search).get("k") || "";
+  const base = "https://texwppriemmmtndapfta.supabase.co/functions/v1/diwan-whatsapp?qr=" + encodeURIComponent(cle);
+  const zone = document.getElementById("zone");
+  async function tour() {
+    try {
+      const r = await fetch(base + "&format=json", { cache: "no-store" });
+      if (!r.ok) { zone.innerHTML = "<p>Lien invalide.</p>"; return; }
+      const e = await r.json();
+      if (e.relie) {
+        zone.innerHTML = '<p class="ok">✅ WhatsApp est relié.</p><p>Siham est branchée sur le numéro DIWAN. Vous pouvez fermer cette page.</p>';
+        return;
+      }
+      if (e.qr) {
+        zone.innerHTML = '<img alt="Code QR" src="' + base + "&format=png&t=" + Date.now() + '">' +
+          "<p>Sur le téléphone du <b>+212 708-876151</b> : WhatsApp Business → Réglages (ou ⋮) → <b>Appareils connectés</b> → <b>Connecter un appareil</b>, puis scannez ce code.</p>" +
+          '<p class="pale">Le code change toutes les 20 secondes : la page se met à jour toute seule.</p>';
+      } else {
+        zone.innerHTML = "<p>Préparation du code… (" + e.etat + ")</p>";
+      }
+    } catch {
+      zone.innerHTML = "<p>Connexion impossible, nouvel essai…</p>";
+    }
+    setTimeout(tour, 9000);
+  }
+  tour();
+</script>
+</body>
+</html>
