@@ -27,6 +27,17 @@
   const cle = new URLSearchParams(location.search).get("k") || "";
   const base = "https://texwppriemmmtndapfta.supabase.co/functions/v1/diwan-whatsapp?qr=" + encodeURIComponent(cle);
   const zone = document.getElementById("zone");
+  // Retour du branchement Instagram / Messenger (Facebook nous renvoie ici).
+  const meta = new URLSearchParams(location.search).get("meta");
+  if (meta) {
+    const pages = new URLSearchParams(location.search).get("pages") || "";
+    const p = document.createElement("p");
+    p.className = meta === "ok" ? "ok" : "";
+    p.textContent = meta === "ok" ? "✅ Instagram / Messenger branchés : " + pages
+      : meta === "aucune" ? "Aucune Page DIWAN cochée chez Facebook. Recommencez en cochant la Page DIWAN et son Instagram."
+      : "Le branchement a échoué : " + pages;
+    zone.before(p);
+  }
   async function tour() {
     try {
       const r = await fetch(base + "&format=json", { cache: "no-store" });
