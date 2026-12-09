@@ -417,7 +417,8 @@
       $("#lancement").hidden = false;
       $("[data-lancement-pct]").textContent = "−" + Math.round((1 - L.prixLancement / L.prixNormal) * 100) + " %";
       const haut = $("#offre-haut");
-      haut.innerHTML = `Le polo à <b>${mad(L.prixLancement)}</b> au lieu de <s>${mad(L.prixNormal)}</s> · <b>−${Math.round((1 - L.prixLancement / L.prixNormal) * 100)} %</b><small>Paiement à la livraison · Livraison offerte</small>`;
+      // Premier écran pour quelqu'un qui ne connaît pas la marque : ce que c'est, pourquoi il est mieux, le prix, sans risque
+      haut.innerHTML = `<strong class="titre-haut">Le polo manches longues brodé, en coton épais</strong><span class="prix-haut"><b>${mad(L.prixLancement)}</b> au lieu de <s>${mad(L.prixNormal)}</s> · <b>−${Math.round((1 - L.prixLancement / L.prixNormal) * 100)} %</b></span><small>Vous payez à la livraison · Livraison offerte<br>Repris sous ${S.echangeHeures} h s'il ne vous plaît pas</small>`;
       haut.hidden = false;
     }
     $$("[data-serie]").forEach((el) => (el.textContent = S.serieParColoris));
@@ -575,12 +576,15 @@
     const leadId = "D" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
     // Au moins deux lettres (latines ou arabes) : refuse les guillemets ou les chiffres seuls
     const aDesLettres = (v, min) => v.trim().length >= min && (v.match(/\p{L}/gu) || []).length >= 2;
-    const telOk = (t) => /^(?:\+212|00212|0)?[5-7]\d{8}$/.test(t.replace(/[\s.\-()]/g, ""));
+    // Numéro ramené à 10 chiffres « 06… » : accepte +212 06…, 00212…, 212…, les espaces, et les chiffres arabes (٠٦… ou ۰۶…).
+    // Un client refusé sur ce champ le 09/12/2026 après 25 minutes sur le formulaire.
+    const chiffresLatins = (t) => String(t).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    const telNorm = (t) => "0" + chiffresLatins(t).replace(/\D/g, "").replace(/^00212|^212/, "").replace(/^0+/, "");
+    const telOk = (t) => /^0[5-7]\d{8}$/.test(telNorm(t));
     // Message adapté : vide, chiffres manquants, en trop, ou mauvais début
     function messageTel(t) {
-      const d = t.replace(/\D/g, "").replace(/^00212|^212/, "0");
-      if (!d) return "Indiquez votre numéro de téléphone.";
-      const local = d.startsWith("0") ? d : "0" + d;
+      if (!chiffresLatins(t).replace(/\D/g, "")) return "Indiquez votre numéro de téléphone.";
+      const local = telNorm(t);
       if (!/^0[5-7]/.test(local)) return "Le numéro doit commencer par 05, 06 ou 07.";
       if (local.length < 10) { const n = 10 - local.length; return `Numéro incomplet : il manque ${n} chiffre${n > 1 ? "s" : ""} (10 chiffres, ex : 06 12 34 56 78).`; }
       if (local.length > 10) return "Numéro trop long : il doit faire 10 chiffres (ex : 06 12 34 56 78).";
@@ -594,7 +598,6 @@
       if (n === "telephone" && !ok) $(".msg", c).textContent = messageTel(form[n].value);
       c.classList.toggle("erreur", !ok);
     }));
-    const telNorm = (t) => { const d = t.replace(/[^\d]/g, "").replace(/^00212|^212/, ""); return "0" + d.replace(/^0/, ""); };
 
     // Client déjà livré : sa remise de fidélité s'affiche et s'applique toute seule
     let telVerifie = "";
