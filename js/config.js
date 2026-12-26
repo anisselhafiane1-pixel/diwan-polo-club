@@ -33,7 +33,7 @@ window.STORE = {
     slug: "polo-club-manches-longues",
     nom: "Le Polo Club",
     sousTitre: "Polo manches longues · 100 % coton",
-    prix: 399,
+    prix: 349,
     matiere: "100 % coton piqué",
     grammage: "320 g/m²",
     coupe: "Regular Fit",
@@ -67,7 +67,7 @@ window.STORE = {
       court: "Noir",
       principal: "#121212",
       accent: "#e8dcc4",
-      photos: ["assets/noir-face.jpg", "assets/noir-selfie.jpg", "assets/noir-dos.jpg"], // face, porté, dos
+      photos: ["assets/noir-studio.jpg", "assets/noir-face.jpg", "assets/noir-detail.jpg", "assets/noir-dos.jpg", "assets/noir-selfie.jpg"], // porté studio, face, broderie, dos, porté client
       phrase: "Le plus affirmé. Il se porte le soir comme le week-end.",
     },
     {
@@ -76,7 +76,7 @@ window.STORE = {
       court: "Bordeaux",
       principal: "#5c1a24",
       accent: "#e8dcc4",
-      photos: ["assets/bordeaux-face.jpg", "assets/bordeaux-selfie.jpg", "assets/bordeaux-dos.jpg"], // face, porté, dos
+      photos: ["assets/bordeaux-studio.jpg", "assets/bordeaux-face.jpg", "assets/bordeaux-detail.jpg", "assets/bordeaux-dos.jpg", "assets/bordeaux-selfie.jpg"], // porté studio, face, broderie, dos, porté client
       phrase: "Le plus raffiné. Une couleur profonde qu'on remarque sans qu'elle crie.",
     },
     {
@@ -85,7 +85,7 @@ window.STORE = {
       court: "Bleu indigo",
       principal: "#22406e",
       accent: "#e8dcc4",
-      photos: ["assets/marine2-face.jpg", "assets/marine2-selfie.jpg", "assets/marine2-dos.jpg"], // face, porté, dos
+      photos: ["assets/marine-studio.jpg", "assets/marine2-face.jpg", "assets/marine-detail.jpg", "assets/marine2-dos.jpg", "assets/marine2-selfie.jpg"], // porté studio, face, broderie, dos, porté client
       phrase: "Le classique des clubs. Il va avec tout ce que vous avez déjà.",
     },
   ],
@@ -108,8 +108,8 @@ window.STORE = {
 
   // Prix. L'offre reste active tant que « active » vaut true : aucun changement automatique.
   // Pour l'arrêter : active: false (le site affiche alors le prix normal, sans prix barré).
-  lancement: { active: true, prixLancement: 399, prixNormal: 665 },
-  remisePack: { 2: 99, 3: 198 }, // remise sur le total : 699 MAD les 2, 999 MAD les 3
+  lancement: { active: true, nom: "Offre du Nouvel An", prixLancement: 349, prixNormal: 665 },
+  remisePack: { 2: 99, 3: 148 }, // remise sur le total : 599 MAD les 2, 899 MAD les 3
   fraisLivraison: 35, // 1 polo seulement, hors période de lancement
 
   tailles: ["S", "M", "L", "XL", "XXL"],

@@ -104,7 +104,7 @@
       "Paiement à la livraison",
       S.livraison,
       "Série limitée · quantités limitées",
-      ...(enLancement ? [`Profitez de l'offre −${Math.round((1 - L.prixLancement / L.prixNormal) * 100)} % · quantité limitée`] : []),
+      ...(enLancement ? [`${L.nom || "Profitez de l'offre"} −${Math.round((1 - L.prixLancement / L.prixNormal) * 100)} % · quantité limitée`] : []),
       S.offres.map((o) => `${o.label} ${mad(o.prix)}`).join(" · "),
       "100 % coton",
     ];
@@ -190,7 +190,7 @@
         const img = new Image();
         img.alt = `${S.marqueComplete} ${c.nom} porté`;
         img.onerror = () => { slide.classList.add("dessin"); slide.innerHTML = poloSVG(c); };
-        img.src = c.photos[1] || c.photos[0];
+        img.src = c.photos[0];
         slide.appendChild(img);
         diapo.appendChild(slide);
       });
@@ -308,7 +308,7 @@
     if (porte) S.coloris.forEach((c) => {
       const f = document.createElement("figure");
       f.className = "revele";
-      f.appendChild(visuel(c.photos[1] || c.photos[0], c, `${c.nom} porté`));
+      f.appendChild(visuel(c.photos[0], c, `${c.nom} porté`));
       f.insertAdjacentHTML("beforeend", `<figcaption>${c.nom}</figcaption>`);
       porte.appendChild(f);
     });
@@ -418,7 +418,7 @@
       $("[data-lancement-pct]").textContent = "−" + Math.round((1 - L.prixLancement / L.prixNormal) * 100) + " %";
       const haut = $("#offre-haut");
       // Premier écran pour quelqu'un qui ne connaît pas la marque : ce que c'est, pourquoi il est mieux, le prix, sans risque
-      haut.innerHTML = `<strong class="titre-haut">Le polo manches longues brodé, en coton épais</strong><span class="prix-haut"><b>${mad(L.prixLancement)}</b> au lieu de <s>${mad(L.prixNormal)}</s> · <b>−${Math.round((1 - L.prixLancement / L.prixNormal) * 100)} %</b></span><small>Vous payez à la livraison · Livraison offerte<br>Repris sous ${S.echangeHeures} h s'il ne vous plaît pas</small>`;
+      haut.innerHTML = `<strong class="titre-haut">Le polo manches longues brodé, en coton épais</strong><span class="prix-haut">${L.nom ? L.nom + " : " : ""}<b>${mad(L.prixLancement)}</b> au lieu de <s>${mad(L.prixNormal)}</s> · <b>−${Math.round((1 - L.prixLancement / L.prixNormal) * 100)} %</b></span><small>Vous payez à la livraison · Livraison offerte<br>Repris sous ${S.echangeHeures} h s'il ne vous plaît pas</small>`;
       haut.hidden = false;
     }
     $$("[data-serie]").forEach((el) => (el.textContent = S.serieParColoris));
@@ -438,7 +438,7 @@
       $$(".visuel-principal > :not(.badge-serie):not(.preuve-haut)").forEach((n) => n.remove());
       vignettes.innerHTML = "";
       const sources = [];
-      const ordre = viaPub && coloris.photos.length > 1 ? [coloris.photos[1], coloris.photos[0], ...coloris.photos.slice(2)] : coloris.photos;
+      const ordre = coloris.photos; // la photo portée en studio passe toujours en premier
       ordre.forEach((src) => sources.push({ src, c: coloris }));
       sources.forEach((s, i) => {
         const b = document.createElement("button");
