@@ -436,6 +436,22 @@
     const vignettes = $(".vignettes");
     function rendreGalerie() {
       $$(".visuel-principal > :not(.badge-serie):not(.preuve-haut)").forEach((n) => n.remove());
+      if (document.body.classList.contains("sobre")) {
+        // Page sobre : toutes les photos du coloris, en grille (ordinateur) ou en carrousel (téléphone)
+        vignettes.innerHTML = "";
+        coloris.photos.forEach((src, i) => {
+          const f = document.createElement("figure");
+          f.className = "photo";
+          f.appendChild(visuel(src, coloris));
+          const n = document.createElement("span");
+          n.className = "photo-num";
+          n.textContent = `${i + 1} / ${coloris.photos.length}`;
+          f.appendChild(n);
+          principal.appendChild(f);
+        });
+        principal.scrollLeft = 0;
+        return;
+      }
       vignettes.innerHTML = "";
       const sources = [];
       const ordre = coloris.photos; // la photo portée en studio passe toujours en premier

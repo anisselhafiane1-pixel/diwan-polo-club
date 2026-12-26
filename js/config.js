@@ -67,7 +67,7 @@ window.STORE = {
       court: "Noir",
       principal: "#121212",
       accent: "#e8dcc4",
-      photos: ["assets/noir-studio.jpg", "assets/noir-face.jpg", "assets/noir-detail.jpg", "assets/noir-dos.jpg", "assets/noir-selfie.jpg"], // porté studio, face, broderie, dos, porté client
+      photos: ["assets/hb-noir-1-face.jpg", "assets/hb-noir-2-pied.jpg", "assets/hb-noir-3-zoom.jpg", "assets/hb-noir-4-dos.jpg"], // catalogue studio : face, en pied, broderie, dos
       phrase: "Le plus affirmé. Il se porte le soir comme le week-end.",
     },
     {
@@ -76,7 +76,7 @@ window.STORE = {
       court: "Bordeaux",
       principal: "#5c1a24",
       accent: "#e8dcc4",
-      photos: ["assets/bordeaux-studio.jpg", "assets/bordeaux-face.jpg", "assets/bordeaux-detail.jpg", "assets/bordeaux-dos.jpg", "assets/bordeaux-selfie.jpg"], // porté studio, face, broderie, dos, porté client
+      photos: ["assets/hb-bordeaux-1-face.jpg", "assets/hb-bordeaux-2-pied.jpg", "assets/hb-bordeaux-3-zoom.jpg", "assets/hb-bordeaux-4-dos.jpg", "assets/hb-bordeaux-5-polo.jpg"], // catalogue studio : face, en pied, broderie, dos, à plat
       phrase: "Le plus raffiné. Une couleur profonde qu'on remarque sans qu'elle crie.",
     },
     {
@@ -85,7 +85,7 @@ window.STORE = {
       court: "Bleu indigo",
       principal: "#22406e",
       accent: "#e8dcc4",
-      photos: ["assets/marine-studio.jpg", "assets/marine2-face.jpg", "assets/marine-detail.jpg", "assets/marine2-dos.jpg", "assets/marine2-selfie.jpg"], // porté studio, face, broderie, dos, porté client
+      photos: ["assets/hb-marine-1-face.jpg", "assets/hb-marine-2-pied.jpg", "assets/hb-marine-3-zoom.jpg", "assets/hb-marine-4-dos.jpg", "assets/hb-marine-5-polo.jpg"], // catalogue studio : face, en pied, broderie, dos, à plat
       phrase: "Le classique des clubs. Il va avec tout ce que vous avez déjà.",
     },
   ],
