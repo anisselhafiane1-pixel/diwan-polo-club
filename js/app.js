@@ -21,8 +21,8 @@
     return {
       id: String(q), qte: q, prix, ancien,
       label: q === 1 ? "1 polo" : q === 2 ? "2 polos" : "3 polos",
-      badge: q === 3 ? "Meilleure offre" : q === 2 || enLancement ? "Livraison offerte" : null,
-      note: q === 1 ? (enLancement ? "Livraison offerte" : `+ ${S.fraisLivraison} MAD de livraison`) : `Vous économisez ${ancien - prix} MAD${enLancement ? "" : " + la livraison"}`,
+      badge: q === 3 ? "Meilleure offre" : null,
+      note: q === 1 ? (enLancement ? "Livraison offerte" : `+ ${S.fraisLivraison} MAD de livraison`) : `Soit ${Math.ceil(prix / q)} MAD le polo · vous économisez ${ancien - prix} MAD${enLancement ? "" : " + la livraison"}`,
     };
   });
   const fraisDuJour = (q) => (q === 1 && !enLancement ? S.fraisLivraison : 0);
@@ -429,6 +429,14 @@
       const pr = $("#preuve-haut");
       pr.innerHTML = `<span>« ${S.preuveHaut.texte} »</span><small>${S.preuveHaut.nom}, client · Voir les ${S.avis.length} avis avec photos ›</small>`;
       pr.hidden = false;
+    }
+
+    // Preuve sous le titre : les vrais clients qui ont envoyé leur photo
+    const pc = $("#preuve-clients");
+    if (pc && S.avis.length) {
+      const avecPhoto = S.avis.filter((a) => a.photo);
+      pc.innerHTML = `<span class="avatars">${avecPhoto.slice(0, 3).map((a) => `<img src="${a.photo}" alt="" loading="lazy">`).join("")}</span><span>${avecPhoto.length} clients ont envoyé leur photo <u>Voir</u></span>`;
+      pc.hidden = false;
     }
 
     // Galerie

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=70">
-  <link rel="stylesheet" href="css/sobre.css?v=70">
+  <link rel="stylesheet" href="css/sobre.css?v=72">
   <style>
     /* Page d'essai : le titre et le prix sont déjà en haut de page, on ne les répète pas */
     [data-essai] .achat > .eyebrow, [data-essai] .achat > h1, [data-essai] .achat > .accroche, [data-essai] .achat > .ligne-prix, [data-essai] .achat > .lancement { display: none !important; }
@@ -57,35 +57,33 @@
         <div class="achat">
           <p class="eyebrow">DIWAN POLO CLUB · Collection N°1</p>
           <h1>Le Polo Club, manches longues en coton épais brodé</h1>
+          <a class="preuve-clients" id="preuve-clients" href="#avis" hidden></a>
           <p class="accroche">Faites tourner les têtes cet hiver.</p>
           <div class="ligne-prix"><span class="prix" data-prix></span><s data-prix-normal hidden></s><span class="eco">Paiement à la livraison</span></div>
-          <p class="lancement" id="lancement" hidden>Offre du Nouvel An <b data-lancement-pct></b> · cette offre est valable pour une quantité limitée · livraison offerte</p>
-          <div class="choix">
-            <div class="choix-titre"><span>Votre offre</span></div>
-            <div class="offres" id="offres"></div>
-          </div>
-
+          <p class="lancement" id="lancement" hidden><span>Offre du Nouvel An <b data-lancement-pct></b></span> Quantité limitée · livraison offerte</p>
           <div class="choix">
             <div class="choix-titre"><span>Coloris</span><em id="nom-coloris"></em></div>
             <div class="couleurs" id="coloris"></div>
             <p class="phrase-coloris" id="phrase-coloris"></p>
           </div>
-          <p class="note-serie"><span class="point-vivant"></span> Encore en stock : Noir, Bordeaux et Bleu indigo. Quantités limitées.</p>
+
+          <div class="choix">
+            <div class="choix-titre"><span>Votre offre</span></div>
+            <div class="offres" id="offres"></div>
+          </div>
 
           <button type="button" class="btn btn-noir" id="ouvrir-commande" data-vers-commande><span class="btn-txt"><span data-cta-verbe>Commander maintenant</span> · <span data-cta-prix></span></span></button>
-          <p class="sous-cta">Rien à payer maintenant. Satisfait ou repris sous 48 h après livraison.</p>
+          <div class="assurances">
+            <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="1"/><path d="M2 10h20"/></svg>Paiement<br>à la livraison</div>
+            <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Livraison<br>24 à 72 h</div>
+            <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Satisfait ou repris<br>sous 48 h</div>
+          </div>
 
           <ul class="raisons">
             <li><b>100 % coton, bien épais</b> : près de deux fois plus de matière qu'un polo ordinaire. Il tombe droit et garde sa forme.</li>
             <li><b>Lettrage et emblème brodés</b>, pas imprimés : ils ne craquellent pas au lavage.</li>
             <li><b>Col structuré et poignets côtelés</b> : il reste en place du matin au soir.</li>
           </ul>
-
-          <div class="assurances">
-            <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="1"/><path d="M2 10h20"/></svg>Paiement<br>à la livraison</div>
-            <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Livraison<br>24 à 72 h</div>
-            <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Satisfait ou repris<br>sous 48 h</div>
-          </div>
 
           <p class="ligne-club"><b>Club DIWAN</b><span>Rejoignez le Club avec cette commande : −10 % dès votre 2ᵉ commande, −15 % dès la 4ᵉ, −20 % dès la 6ᵉ.</span></p>
 
@@ -341,6 +339,6 @@
   </a>
 
   <script src="js/config.js?v=71"></script>
-  <script src="js/app.js?v=70"></script>
+  <script src="js/app.js?v=72"></script>
 </body>
 </html>

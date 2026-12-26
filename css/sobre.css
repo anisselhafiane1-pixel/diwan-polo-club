@@ -25,7 +25,8 @@ body.sobre {
 .sobre .ligne-prix { gap: 10px; flex-wrap: wrap; }
 .sobre .ligne-prix .prix { font-size: 22px; font-weight: 500; }
 .sobre .ligne-prix .eco { color: var(--gris); letter-spacing: .04em; text-transform: none; font-size: 13px; }
-.sobre .lancement { background: #111; color: #fff; padding: 10px 14px; font-size: 13px; margin: 8px 0 24px; }
+.sobre .lancement { background: none; border: 0; padding: 0; font-size: 13px; color: var(--gris); margin: 6px 0 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sobre .lancement > span { background: #111; color: #fff; padding: 4px 9px; font-size: 12px; letter-spacing: .03em; }
 .sobre .lancement b { color: #fff; }
 .sobre .choix-titre { letter-spacing: .04em; text-transform: none; font-size: 14px; font-weight: 500; }
 .sobre .offre { border-radius: 0; }
@@ -52,3 +53,14 @@ body.sobre {
 .sobre .annonce { background: #111; color: #fff; }
 .sobre .annonce-piste span::before { color: #fff; }
 .sobre .phrase-coloris { font-family: var(--sans); font-style: normal; font-size: 14px; color: var(--gris); }
+
+/* Preuve sociale sous le titre : photos des vrais clients */
+.sobre .preuve-clients { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--texte); margin: -4px 0 12px; }
+.sobre .preuve-clients[hidden] { display: none; }
+.sobre .preuve-clients u { color: var(--gris); text-underline-offset: 3px; margin-left: 4px; }
+.sobre .avatars { display: flex; }
+.sobre .avatars img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -8px; }
+.sobre .avatars img:first-child { margin-left: 0; }
+/* Rassurance collée au bouton */
+.sobre .assurances { margin: 14px 0 26px; }
+.sobre .offre small { font-size: 12px; }
