@@ -569,10 +569,12 @@
         div.className = "ligne-article" + (!l.taille && !$("#err-taille").hidden ? " manque" : "");
         const r = l.taille ? reste(l.coloris, l.taille) : undefined;
         div.innerHTML = `
-          <div class="num"><span>${offre.qte > 1 ? "Polo " + (i + 1) : "Votre polo"} · <b>${S.coloris.find((c) => c.id === l.coloris).court}</b>${l.taille ? " · " + l.taille : ""}${r > 0 ? `<em class="reste">Plus que ${r}</em>` : ""}</span>${lignes.length > 1 ? `<button type="button" class="retirer" data-retirer aria-label="Retirer le polo ${i + 1}">Retirer</button>` : ""}</div>
-          <div class="mini-coloris">${S.coloris.map((c) => `<button type="button" data-c="${c.id}" title="${c.nom}" aria-label="${c.nom}" class="${l.coloris === c.id ? "actif" : ""}" style="background:${pastille(c)}"></button>`).join("")}</div>
+          <div class="num"><span>${offre.qte > 1 ? "Polo " + (i + 1) : "Votre polo"} · <b>${S.coloris.find((c) => c.id === l.coloris).court}</b>${l.taille ? " · " + l.taille : ""}${r > 0 ? `<em class="reste">Plus que ${r}</em>` : ""}</span>${!l.voirCouleurs ? `<button type="button" class="retirer" data-couleurs>Changer</button>` : ""}${lignes.length > 1 ? `<button type="button" class="retirer" data-retirer aria-label="Retirer le polo ${i + 1}">Retirer</button>` : ""}</div>
+          <div class="mini-coloris"${l.voirCouleurs ? "" : " hidden"}>${S.coloris.map((c) => `<button type="button" data-c="${c.id}" title="${c.nom}" aria-label="${c.nom}" class="${l.coloris === c.id ? "actif" : ""}" style="background:${pastille(c)}"></button>`).join("")}</div>
           <div class="mini-tailles">${S.tailles.map((t) => `<button type="button" data-t="${t}" class="${l.taille === t ? "actif" : ""}" ${epuise(l.coloris, t) ? 'disabled title="Épuisé"' : ""}>${t}</button>`).join("")}</div>`;
         $$("[data-c]", div).forEach((b) => (b.onclick = () => { l.coloris = b.dataset.c; if (epuise(l.coloris, l.taille)) l.taille = ""; rendreLignes(); }));
+        const vc = $("[data-couleurs]", div);
+        if (vc) vc.onclick = () => { l.voirCouleurs = true; rendreLignes(); };
         const r2 = $("[data-retirer]", div);
         if (r2) r2.onclick = () => retirerPolo(i);
         $$("[data-t]", div).forEach((b) => (b.onclick = () => { l.taille = b.dataset.t; if (i === 0) lignes.forEach((x) => !x.taille && !epuise(x.coloris, b.dataset.t) && (x.taille = b.dataset.t)); rendreLignes(); if (lignes.every((x) => x.taille)) $("#err-taille").hidden = true; }));
@@ -683,6 +685,14 @@
     // Lead partiel : dès qu'un numéro valide est saisi (relance des commandes abandonnées)
     let partielEnvoye = false, commence = false;
     form.addEventListener("input", () => signal("form_debut"), { once: true });
+    // Commander par WhatsApp : message prêt avec le choix du client
+    const lienWa = $("#commande-whatsapp");
+    if (lienWa) lienWa.addEventListener("click", () => {
+      const art = lignes.map((l) => `polo ${S.coloris.find((c) => c.id === l.coloris).court.toLowerCase()}${l.taille ? " taille " + l.taille : ""}`).join(", ");
+      lienWa.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(`Bonjour DIWAN, je souhaite commander : ${offre.label} (${art}), ${mad(total())}.`)}`;
+      signal("commande_whatsapp");
+      track("Contact", { content_name: "commande_whatsapp" });
+    });
     form.telephone.addEventListener("blur", () => {
       if (!partielEnvoye && telOk(form.telephone.value)) { partielEnvoye = true; envoyer(donnees("partiel")); }
     });

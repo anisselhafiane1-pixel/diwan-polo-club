@@ -64,3 +64,9 @@ body.sobre {
 /* Rassurance collée au bouton */
 .sobre .assurances { margin: 14px 0 26px; }
 .sobre .offre small { font-size: 12px; }
+
+/* Formulaire court + WhatsApp (27/12) */
+.btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; padding: 15px; border: 1px solid #1f9d55; color: #157a42; font-size: 14px; letter-spacing: .06em; background: #fff; text-decoration: none; }
+.btn-whatsapp svg { width: 20px; height: 20px; }
+.ligne-article [data-couleurs] { font-size: 11px; }
+.mini-coloris[hidden] { display: none !important; }
